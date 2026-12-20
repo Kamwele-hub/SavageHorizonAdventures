@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destinations | Savage Horizon Adventures</title>
+<meta name="description" content="Masai Mara, Amboseli, Tsavo, Mount Kenya, Kilimanjaro, Serengeti and more. See when to go, what to do and where to stay.">
+<meta name="theme-color" content="#0E3B2E">
+<meta property="og:title" content="Destinations | Savage Horizon Adventures">
+<meta property="og:description" content="Masai Mara, Amboseli, Tsavo, Mount Kenya, Kilimanjaro, Serengeti and more. See when to go, what to do and where to stay.">
+<meta property="og:image" content="assets/img/og-image.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="destinations">
+<a class="skip" href="#main">Skip to content</a>
+<div id="drawer-mount"></div>
+<div class="site">
+<div id="header-mount"></div>
+<main id="main">
+
+<section class="banner"><div class="wrap"><h1>Destinations</h1><p>National parks, mountains, lakes and coast across Kenya and northern Tanzania. Open any place to see what to do, when to go and where to stay.</p></div></section>
+<section class="section">
+  <div class="wrap">
+    <div class="chips" id="f-type" role="group" aria-label="Filter by kind of trip">
+      <button class="chip" type="button" data-v="all" aria-pressed="true">All kinds</button>
+      <button class="chip" type="button" data-v="safari" aria-pressed="false">Safari</button>
+      <button class="chip" type="button" data-v="mountain" aria-pressed="false">Mountain treks</button>
+      <button class="chip" type="button" data-v="lake" aria-pressed="false">Lakes</button>
+      <button class="chip" type="button" data-v="coast" aria-pressed="false">Beach</button>
+    </div>
+    <div class="chips" id="f-country" role="group" aria-label="Filter by country">
+      <button class="chip" type="button" data-v="all" aria-pressed="true">Kenya and Tanzania</button>
+      <button class="chip" type="button" data-v="KE" aria-pressed="false">Kenya</button>
+      <button class="chip" type="button" data-v="TZ" aria-pressed="false">Tanzania</button>
+    </div>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
+</section>
+<dialog id="dlg" aria-label="Destination details"></dialog>
+<section class="band"><div class="wrap band-inner"><div><h2>Price your trip in two minutes</h2><p style="margin:0">Choose places, nights and hotels, and see the cost, driving time and route as you go.</p></div><a class="btn btn-forest" href="book.html">Start planning</a></div></section>
+</main>
+<div id="footer-mount"></div>
+</div>
+<noscript><p style="padding:16px;background:#F6B731;color:#17201C">This site needs JavaScript for its menu, destinations and trip planner. Please turn it on.</p></noscript>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/destinations.js"></script>
+</body>
+</html>

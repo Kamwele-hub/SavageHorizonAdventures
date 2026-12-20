@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a trip | Savage Horizon Adventures</title>
+<meta name="description" content="Build your East African trip: choose destinations, hotels and nights, then see the price, driving time and route.">
+<meta name="theme-color" content="#0E3B2E">
+<meta property="og:title" content="Book a trip | Savage Horizon Adventures">
+<meta property="og:description" content="Build your East African trip: choose destinations, hotels and nights, then see the price, driving time and route.">
+<meta property="og:image" content="assets/img/og-image.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body data-page="book">
+<a class="skip" href="#main">Skip to content</a>
+<div id="drawer-mount"></div>
+<div class="site">
+<div id="header-mount"></div>
+<main id="main">
+
+<section class="banner"><div class="wrap"><h1>Book a trip</h1><p>Build your trip below. The price, driving time and map update as you choose. Sending a request does not commit you to anything: we reply with a written quote.</p></div></section>
+<section class="section" style="padding-top:48px">
+<div class="wrap planner">
+  <div class="form-col">
+    <div class="step" id="s1">
+      <h2><span class="step-n">1</span>Who is travelling, and from where?</h2>
+      <div class="row">
+        <div class="field"><label for="f-start">Starting point</label><select id="f-start"></select></div>
+        <div class="field"><label for="f-date">Start date</label><input type="date" id="f-date"></div>
+      </div>
+      <div class="field check"><input type="checkbox" id="f-round"><label for="f-round">Return to the starting point at the end</label></div>
+      <div class="row">
+        <div class="field"><label for="f-adults">Adults</label><input type="number" id="f-adults" min="1" max="40" inputmode="numeric"></div>
+        <div class="field"><label for="f-children">Children (5 to 17)</label><input type="number" id="f-children" min="0" max="40" inputmode="numeric"></div>
+        <div class="field"><label for="f-rooms">Rooms</label><input type="number" id="f-rooms" min="1" max="40" inputmode="numeric"><p class="hint">Leave empty to let us work it out.</p></div>
+      </div>
+      <div class="field"><label for="f-res">Residency, for park fees</label><select id="f-res"></select></div>
+    </div>
+
+    <div class="step" id="s2">
+      <h2><span class="step-n">2</span>Where do you want to go?</h2>
+      <p>Choose one place or several. They are visited in the order you pick, and you can change the order in step 3.</p>
+      <div class="pick-grid" id="picks"></div>
+      <p style="margin-top:14px"><button class="btn btn-line btn-sm" type="button" id="optimise">Suggest the shortest order</button></p>
+    </div>
+
+    <div class="step" id="s3">
+      <h2><span class="step-n">3</span>Nights and hotels</h2>
+      <div id="stops"></div>
+    </div>
+
+    <div class="step" id="s4">
+      <h2><span class="step-n">4</span>Extras</h2>
+      <div class="extras" id="extras"></div>
+    </div>
+
+    <div class="step" id="s5">
+      <h2><span class="step-n">5</span>Send your request</h2>
+      <form id="req-form">
+        <div class="row">
+          <div class="field"><label for="r-name">Your name</label><input id="r-name" required autocomplete="name"></div>
+          <div class="field"><label for="r-email">Email</label><input id="r-email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="r-phone">Phone or WhatsApp (optional)</label><input id="r-phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="r-notes">Anything we should know?</label><textarea id="r-notes" placeholder="Dietary needs, mobility needs, celebrations, special interests"></textarea></div>
+        <p id="form-msg" role="alert" style="color:#A8421B;font-weight:600"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-forest" type="submit">Send my request</button><button class="btn btn-line" type="button" id="reset">Start again</button></div>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <h3>Your request is ready to send</h3>
+        <p>This website has no server, so choose how to send it. Your details open in WhatsApp or your email app, ready to send to us.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" id="send-wa" target="_blank" rel="noopener" href="#">Send on WhatsApp</a><a class="btn btn-forest" id="send-mail" href="#">Send by email</a><button class="btn btn-line" type="button" id="send-copy">Copy details</button><button class="btn btn-line" type="button" id="send-print">Print or save as PDF</button></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="summary" id="summary" aria-label="Trip summary">
+    <h2>Your trip</h2>
+    <div id="map" aria-label="Map of your route"></div>
+    <div class="stats" id="sum-stats"></div>
+    <div id="sum-notes" aria-live="polite"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px"><span class="small">Show prices in</span><span class="seg" role="group" aria-label="Currency"><button type="button" data-cur="USD" aria-pressed="true">USD</button><button type="button" data-cur="KES" aria-pressed="false">KES</button></span></div>
+    <dl class="lines" id="sum-lines"></dl>
+    <div id="sum-total"></div>
+    <h3 id="sum-days-h" style="margin:18px 0 0;color:var(--sand)" hidden>Day by day</h3>
+    <ol class="days" id="sum-days"></ol>
+    <p class="small" style="margin:14px 0 0;color:#C9D6CC">Prices are indicative, in US dollars with a Kenya shilling conversion. Routes come from OpenStreetMap data and times add a margin for park tracks and stops.</p>
+  </aside>
+</div>
+</section>
+<div class="mobile-total"><span>Estimated total<br><b id="mt">$0</b></span><a class="btn btn-gold btn-sm" href="#summary">View trip</a></div>
+
+</main>
+<div id="footer-mount"></div>
+</div>
+<noscript><p style="padding:16px;background:#F6B731;color:#17201C">This site needs JavaScript for its menu, destinations and trip planner. Please turn it on.</p></noscript>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/js/route.js"></script>
+<script src="assets/js/book.js"></script>
+</body>
+</html>
